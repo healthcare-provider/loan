@@ -1,0 +1,305 @@
+{% extends "base.html" %}
+
+{% block title %}
+Prediction Result
+{% endblock %}
+
+
+{% block content %}
+
+<div class="result-page">
+
+    <div class="container py-5">
+
+        <div class="result-wrapper">
+            <div
+                class="result-card
+                {% if prediction == 'Loan Approved' %}
+                    approved
+                {% else %}
+                    rejected
+                {% endif %}"
+            >
+
+                {% if prediction == "Loan Approved" %}
+
+                    <div class="result-icon success-icon">
+
+                        <i class="bi bi-check-lg"></i>
+
+                    </div>
+
+                    <span class="result-label">
+                        PREDICTION RESULT
+                    </span>
+
+                    <h1>
+                        Loan Approved
+                    </h1>
+
+                    <p>
+                        The machine learning model predicts
+                        that this application is likely to be approved.
+                    </p>
+
+                {% else %}
+
+                    <div class="result-icon danger-icon">
+
+                        <i class="bi bi-x-lg"></i>
+
+                    </div>
+
+                    <span class="result-label">
+                        PREDICTION RESULT
+                    </span>
+
+                    <h1>
+                        Loan Rejected
+                    </h1>
+
+                    <p>
+                        The machine learning model predicts
+                        that this application is likely to be rejected.
+                    </p>
+
+                {% endif %}
+                <div class="confidence-section">
+
+                    <div class="d-flex justify-content-between">
+
+                        <span>
+                            Prediction Confidence
+                        </span>
+
+                        <strong>
+                            {{ "%.1f"|format(confidence) }}%
+                        </strong>
+
+                    </div>
+
+
+                    <div class="progress">
+
+                        <div
+                            class="progress-bar"
+                            style="width: {{ confidence }}%"
+                        ></div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="analysis-card">
+
+                <h3>
+                    <i class="bi bi-graph-up-arrow"></i>
+                    Application Analysis
+                </h3>
+
+
+                <div class="row g-3 mt-2">
+
+                    <div class="col-md-4">
+
+                        <div class="analysis-item">
+
+                            <span>
+                                Applicant
+                            </span>
+
+                            <strong>
+                                {{ application.applicant_name }}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-4">
+
+                        <div class="analysis-item">
+
+                            <span>
+                                Income
+                            </span>
+
+                            <strong>
+                                ₹{{ application.income }}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-4">
+
+                        <div class="analysis-item">
+
+                            <span>
+                                Loan Amount
+                            </span>
+
+                            <strong>
+                                ₹{{ application.loan_amount }}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-4">
+
+                        <div class="analysis-item">
+
+                            <span>
+                                Credit History
+                            </span>
+
+                            <strong>
+
+                                {% if application.credit_history == 1 %}
+
+                                    Good
+
+                                {% else %}
+
+                                    Bad
+
+                                {% endif %}
+
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-4">
+
+                        <div class="analysis-item">
+
+                            <span>
+                                Risk Level
+                            </span>
+
+                            <strong
+                                class="risk-{{ risk_level|lower }}"
+                            >
+                                {{ risk_level }}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-4">
+
+                        <div class="analysis-item">
+
+                            <span>
+                                Loan / Income Ratio
+                            </span>
+
+                            <strong>
+                                {{ "%.2f"|format(ratio) }}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="recommendation-card">
+
+                <div class="recommendation-icon">
+
+                    <i class="bi bi-lightbulb"></i>
+
+                </div>
+
+                <div>
+
+                    <h4>
+                        Recommendation
+                    </h4>
+
+                    {% if prediction == "Loan Approved" %}
+
+                        <p>
+                            The model predicts approval based on
+                            the supplied application information.
+                            Continue maintaining a healthy credit
+                            history and manageable loan obligations.
+                        </p>
+
+                    {% else %}
+
+                        <p>
+                            Consider improving your credit history
+                            and reducing the loan amount relative
+                            to income before applying again.
+                        </p>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+            <div class="result-actions">
+
+                <a
+                    href="{{ url_for('home') }}"
+                    class="btn btn-primary"
+                >
+
+                    <i class="bi bi-arrow-repeat"></i>
+
+                    New Prediction
+
+                </a>
+
+
+                <a
+                    href="{{ url_for('history') }}"
+                    class="btn btn-outline-primary"
+                >
+
+                    <i class="bi bi-clock-history"></i>
+
+                    View History
+
+                </a>
+
+
+                <a
+                    href="{{ url_for('dashboard') }}"
+                    class="btn btn-outline-secondary"
+                >
+
+                    <i class="bi bi-speedometer2"></i>
+
+                    Dashboard
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

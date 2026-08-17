@@ -1,0 +1,298 @@
+{% extends "base.html" %}
+
+{% block title %}
+Loan Approval Prediction
+{% endblock %}
+
+
+{% block content %}
+
+<div class="hero-section">
+
+    <div class="floating-circle circle-one"></div>
+    <div class="floating-circle circle-two"></div>
+    <div class="floating-circle circle-three"></div>
+
+
+    <div class="container">
+
+        <div class="row align-items-center min-vh-100 pt-5">
+
+            <div class="col-lg-6 mb-5">
+
+                <span class="badge hero-badge">
+
+                    <i class="bi bi-stars"></i>
+
+                    AI Powered Loan Analysis
+
+                </span>
+
+
+                <h1 class="hero-title">
+
+                    Smart Loan
+
+                    <span>Approval</span>
+
+                    Prediction
+
+                </h1>
+
+
+                <p class="hero-text">
+
+                    Analyze your loan application using a
+                    machine learning model and receive an
+                    instant prediction with risk analysis.
+
+                </p>
+
+
+                <div class="row mt-4">
+
+                    <div class="col-4">
+
+                        <div class="mini-stat">
+
+                            <strong>
+                                {{ total }}
+                            </strong>
+
+                            <small>
+                                Applications
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-4">
+
+                        <div class="mini-stat">
+
+                            <strong>
+                                {{ approved }}
+                            </strong>
+
+                            <small>
+                                Approved
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-4">
+
+                        <div class="mini-stat">
+
+                            <strong>
+                                {{ approval_rate }}%
+                            </strong>
+
+                            <small>
+                                Approval Rate
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-6">
+
+                <div class="prediction-card">
+
+                    <div class="card-header-custom">
+
+                        <div class="icon-circle">
+
+                            <i class="bi bi-robot"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Loan Assessment
+                            </h3>
+
+                            <p>
+                                Enter applicant information
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <form
+                        action="{{ url_for('predict') }}"
+                        method="POST"
+                        id="predictionForm"
+                    >
+
+                        <div class="form-group">
+
+                            <label>
+                                <i class="bi bi-person"></i>
+                                Applicant Name
+                            </label>
+
+                            <input
+                                type="text"
+                                name="applicant_name"
+                                class="form-control"
+                                placeholder="Enter applicant name"
+                                maxlength="120"
+                                required
+                            >
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label>
+
+                                <i class="bi bi-cash-stack"></i>
+
+                                Applicant Income
+
+                            </label>
+
+                            <div class="input-group">
+
+                                <span class="input-group-text">
+                                    ₹
+                                </span>
+
+                                <input
+                                    type="number"
+                                    name="income"
+                                    id="income"
+                                    class="form-control"
+                                    placeholder="e.g. 5000"
+                                    min="1"
+                                    step="0.01"
+                                    required
+                                >
+
+                            </div>
+
+                            <small>
+                                Enter the income value used by the model.
+                            </small>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label>
+
+                                <i class="bi bi-bank"></i>
+
+                                Loan Amount
+
+                            </label>
+
+                            <div class="input-group">
+
+                                <span class="input-group-text">
+                                    ₹
+                                </span>
+
+                                <input
+                                    type="number"
+                                    name="loan_amount"
+                                    id="loan_amount"
+                                    class="form-control"
+                                    placeholder="e.g. 150"
+                                    min="1"
+                                    step="0.01"
+                                    required
+                                >
+
+                            </div>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label>
+
+                                <i class="bi bi-credit-card"></i>
+
+                                Credit History
+
+                            </label>
+
+                            <select
+                                name="credit_history"
+                                id="credit_history"
+                                class="form-select"
+                                required
+                            >
+
+                                <option value="1">
+                                    Good Credit History
+                                </option>
+
+                                <option value="0">
+                                    Bad Credit History
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div
+                            class="ratio-preview"
+                            id="ratioPreview"
+                        >
+
+                            <div>
+
+                                <i class="bi bi-calculator"></i>
+
+                                Loan / Income Ratio
+
+                            </div>
+
+                            <strong id="ratioValue">
+                                --
+                            </strong>
+
+                        </div>
+
+                        <button
+                            type="submit"
+                            class="btn predict-btn"
+                        >
+
+                            <i class="bi bi-magic"></i>
+
+                            Predict Loan Approval
+
+                            <i class="bi bi-arrow-right"></i>
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,477 @@
+{% extends "base.html" %}
+
+{% block title %}
+Dashboard
+{% endblock %}
+
+
+{% block content %}
+
+<div class="dashboard-page">
+
+    <div class="container py-5">
+
+        <div class="dashboard-heading">
+
+            <div>
+
+                <span class="section-label">
+                    ANALYTICS
+                </span>
+
+                <h1>
+                    Loan Prediction Dashboard
+                </h1>
+
+                <p>
+                    Monitor prediction activity and risk statistics.
+                </p>
+
+            </div>
+
+
+            <a
+                href="{{ url_for('home') }}"
+                class="btn btn-primary"
+            >
+
+                <i class="bi bi-plus-lg"></i>
+
+                New Prediction
+
+            </a>
+
+        </div>
+
+        <div class="row g-4 mb-5">
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="dashboard-stat">
+
+                    <div class="stat-icon blue">
+
+                        <i class="bi bi-files"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Total Applications
+                        </span>
+
+                        <h2>
+                            {{ total }}
+                        </h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="dashboard-stat">
+
+                    <div class="stat-icon green">
+
+                        <i class="bi bi-check-circle"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Approved
+                        </span>
+
+                        <h2>
+                            {{ approved }}
+                        </h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="dashboard-stat">
+
+                    <div class="stat-icon red">
+
+                        <i class="bi bi-x-circle"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Rejected
+                        </span>
+
+                        <h2>
+                            {{ rejected }}
+                        </h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="dashboard-stat">
+
+                    <div class="stat-icon orange">
+
+                        <i class="bi bi-percent"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Approval Rate
+                        </span>
+
+                        <h2>
+                            {{ approval_rate }}%
+                        </h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="row g-4 mb-5">
+
+            <div class="col-lg-6">
+
+                <div class="chart-card">
+
+                    <h4>
+                        Approval Overview
+                    </h4>
+
+                    <canvas
+                        id="approvalChart"
+                    ></canvas>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-lg-6">
+
+                <div class="chart-card">
+
+                    <h4>
+                        Risk Distribution
+                    </h4>
+
+                    <canvas
+                        id="riskChart"
+                    ></canvas>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- RISK -->
+
+        <div class="row g-4 mb-5">
+
+            <div class="col-md-4">
+
+                <div class="risk-stat low">
+
+                    <i class="bi bi-shield-check"></i>
+
+                    <div>
+
+                        <span>
+                            Low Risk
+                        </span>
+
+                        <strong>
+                            {{ low_risk }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="risk-stat medium">
+
+                    <i class="bi bi-shield-exclamation"></i>
+
+                    <div>
+
+                        <span>
+                            Medium Risk
+                        </span>
+
+                        <strong>
+                            {{ medium_risk }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="risk-stat high">
+
+                    <i class="bi bi-shield-x"></i>
+
+                    <div>
+
+                        <span>
+                            High Risk
+                        </span>
+
+                        <strong>
+                            {{ high_risk }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="table-card">
+
+            <div class="table-header">
+
+                <div>
+
+                    <h4>
+                        Recent Applications
+                    </h4>
+
+                    <p>
+                        Latest prediction activity
+                    </p>
+
+                </div>
+
+
+                <a
+                    href="{{ url_for('history') }}"
+                    class="btn btn-outline-primary"
+                >
+
+                    View All
+
+                </a>
+
+            </div>
+
+
+            <div class="table-responsive">
+
+                <table class="table align-middle">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Applicant</th>
+                            <th>Income</th>
+                            <th>Loan</th>
+                            <th>Status</th>
+                            <th>Risk</th>
+                            <th>Confidence</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for item in recent %}
+
+                        <tr>
+
+                            <td>
+
+                                <strong>
+                                    {{ item.applicant_name }}
+                                </strong>
+
+                            </td>
+
+                            <td>
+                                ₹{{ item.income }}
+                            </td>
+
+                            <td>
+                                ₹{{ item.loan_amount }}
+                            </td>
+
+                            <td>
+
+                                {% if item.prediction == "Loan Approved" %}
+
+                                    <span class="status approved-status">
+                                        Approved
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="status rejected-status">
+                                        Rejected
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+                                {{ item.risk_level }}
+                            </td>
+
+                            <td>
+                                {{ "%.1f"|format(item.confidence) }}%
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+
+                            <td
+                                colspan="6"
+                                class="text-center py-5"
+                            >
+
+                                No applications yet.
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+const approved = {{ approved }};
+const rejected = {{ rejected }};
+
+const lowRisk = {{ low_risk }};
+const mediumRisk = {{ medium_risk }};
+const highRisk = {{ high_risk }};
+
+
+new Chart(
+    document.getElementById("approvalChart"),
+    {
+        type: "doughnut",
+
+        data: {
+            labels: [
+                "Approved",
+                "Rejected"
+            ],
+
+            datasets: [{
+                data: [
+                    approved,
+                    rejected
+                ]
+            }]
+        },
+
+        options: {
+            responsive: true,
+
+            plugins: {
+                legend: {
+                    position: "bottom"
+                }
+            }
+        }
+    }
+);
+
+
+new Chart(
+    document.getElementById("riskChart"),
+    {
+        type: "bar",
+
+        data: {
+            labels: [
+                "Low",
+                "Medium",
+                "High"
+            ],
+
+            datasets: [{
+                label: "Applications",
+
+                data: [
+                    lowRisk,
+                    mediumRisk,
+                    highRisk
+                ]
+            }]
+        },
+
+        options: {
+            responsive: true,
+
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    }
+);
+
+</script>
+
+{% endblock %}
